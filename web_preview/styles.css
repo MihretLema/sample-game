@@ -1,0 +1,88 @@
+*{box-sizing:border-box;font-family:Segoe UI, system-ui, -apple-system, 'Helvetica Neue', Arial}
+body{margin:0;background:linear-gradient(180deg,#dff6ff 0%,#eaf9ff 100%)}
+.ui-root{max-width:1100px;margin:18px auto;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#f0fbff 100%);box-shadow:0 12px 36px rgba(50,90,150,0.08)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(90deg,#6bb8ff,#5aa6ff);color:white}
+.brand{display:flex;flex-direction:column}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px}
+.subtitle{font-size:12px;opacity:0.95}
+.status{display:flex;gap:12px;align-items:center}
+.status div{font-weight:800;font-size:15px}
+.game-area{display:flex;padding:18px;gap:18px}
+.preview{flex:1}
+.panel{width:340px}
+.road{position:relative;background:linear-gradient(180deg,#9fe0ff 0%,#6fbfff 100%);height:460px;border-radius:12px;padding:16px;overflow:hidden}
+.sky{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,#bff0ff,#9fe8ff);border-radius:10px}
+.sidewalk{position:absolute;top:120px;bottom:0;width:10%;background:#fff3cc;box-shadow:inset 0 6px rgba(0,0,0,0.03)}
+.sidewalk.left{left:0}
+.sidewalk.right{right:0}
+.zebra{position:absolute;left:34%;right:34%;height:80px;bottom:60px;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.zebra .stripe{width:100%;height:14px;background:#fff;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,0.05)}
+.lane{position:absolute;bottom:0;height:240px;width:28%;border-radius:10px;background:transparent}
+.lane-left{left:4%}
+.lane-center{left:36%}
+.lane-right{left:68%}
+.player{position:absolute;bottom:92px;left:42%;font-size:56px;transition:left .18s, bottom .18s;transform:translateX(-50%)}
+.vehicle{position:absolute;top:46px;left:42%;font-size:48px;transition:left .3s, top .3s;transform:translateX(-50%)}
+.sign{position:absolute;right:18px;top:28px;font-size:28px}
+.controls{background:linear-gradient(180deg,#ffffffcc,#f6fbff);padding:12px;border-radius:12px;margin-top:6px}
+.controls .ctrl-row{display:flex;gap:10px;justify-content:space-between}
+.pill{flex:1;padding:12px;border-radius:12px;border:0;background:#fff;font-weight:800;box-shadow:0 6px 14px rgba(50,90,150,0.06);font-size:18px}
+.pill.big{padding:14px 18px;font-size:18px}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.action{padding:10px;border-radius:10px;border:0;background:#fff;font-weight:800}
+.action.primary{background:linear-gradient(90deg,#6bd07b,#4bbf6a);color:white}
+.voice{margin-top:12px;padding:12px;border-radius:10px;background:#fffccf}
+.voiceText{font-weight:700}
+.traffic{margin-bottom:8px}
+.traffic-title{font-weight:800;margin-bottom:8px}
+.traffic-light{display:flex;gap:8px;align-items:center}
+.bulb{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 -6px rgba(0,0,0,0.08)}
+.bulb.off{opacity:.25;filter:grayscale(60%)}
+.bulb.red{background:#ff6b6b}
+.bulb.yellow{background:#ffd96b}
+.bulb.green{background:#66e08f}
+.note{padding:10px 16px;color:#4a4a4a;font-size:13px}
+.badge{display:inline-block;padding:6px 8px;background:#fff;border-radius:8px;margin-left:8px}
+
+@media(max-width:900px){
+	.ui-root{margin:8px}
+	.panel{width:260px}
+	.player{font-size:48px}
+}
+
+/* Parallax and animations */
+.bg-clouds{position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none}
+.cloud{transform-origin:center;opacity:0.95}
+.cloud.layer1{animation:clouds 40s linear infinite}
+
+@keyframes clouds{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+
+.parallax .layer{position:relative;font-size:22px;opacity:0.9}
+.parallax .city{transform:translateY(0);opacity:0.12}
+.parallax .trees{position:absolute;left:0;right:0;bottom:200px;text-align:center;opacity:0.18}
+
+/* Confetti */
+.confetti{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.confetti .piece{position:absolute;width:10px;height:16px;transform:rotate(15deg);opacity:0.95}
+
+/* Player flourish */
+.player.jumper{animation:playerJump 420ms ease-out}
+@keyframes playerJump{0%{transform:translate(-50%,0)}50%{transform:translate(-50%,-40px)}100%{transform:translate(-50%,0)}}
+.player.slider{transform:translate(-50%,6px) scaleY(0.9)}
+
+/* Vehicle bob */
+.vehicle{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}100%{transform:translateX(-50%) translateY(0)}}
+
+/* Buttons */
+.action{transition:transform .12s, box-shadow .12s}
+.action:active{transform:translateY(2px)}
+.pill{transition:transform .12s, box-shadow .12s}
+.pill:active{transform:translateY(2px)}
+
+/* Badge modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(6,18,32,0.48);display:flex;align-items:center;justify-content:center}
+.modal{background:white;padding:18px;border-radius:12px;max-width:420px;width:90%;box-shadow:0 12px 40px rgba(12,36,88,0.18)}
+.modal h3{margin:0 0 8px 0}
+.badge-grid{display:flex;gap:8px;flex-wrap:wrap}
+.badge-card{background:linear-gradient(180deg,#fff,#f7fbff);padding:8px;border-radius:10px;min-width:90px;text-align:center}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kids Road Safety Runner — UI Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#6bb8ff">
+</head>
+<body>
+  <div class="ui-root">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">Roady</div>
+        <div class="subtitle">Kids Road Safety Runner</div>
+      </div>
+      <div class="status">
+        <div class="score">⭐ <span id="stars">0</span></div>
+        <div class="coins">🪙 <span id="coins">0</span></div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <section class="preview">
+        <div class="road">
+          <svg class="bg-clouds" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/><stop offset="1" stop-color="#dff6ff" stop-opacity="0.4"/></linearGradient>
+            </defs>
+            <g class="cloud layer1" fill="url(#g1)">
+              <ellipse cx="120" cy="40" rx="80" ry="28"></ellipse>
+              <ellipse cx="320" cy="30" rx="60" ry="22"></ellipse>
+              <ellipse cx="560" cy="38" rx="90" ry="26"></ellipse>
+            </g>
+          </svg>
+          <div class="sky"></div>
+          <div class="parallax road-layers">
+            <div class="city layer">🏙️</div>
+            <div class="trees layer">🌳 🌳</div>
+          </div>
+
+          <div class="sidewalk left"></div>
+          <div class="sidewalk right"></div>
+
+          <div class="zebra" title="Zebra crossing">
+            <div class="stripe"></div>
+            <div class="stripe"></div>
+            <div class="stripe"></div>
+            <div class="stripe"></div>
+          </div>
+
+          <div class="lane lane-left"></div>
+          <div class="lane lane-center"></div>
+          <div class="lane lane-right"></div>
+
+          <div id="player" class="player" aria-label="player">👧</div>
+          <div id="vehicle" class="vehicle" aria-hidden="true">🚗</div>
+          <div class="sign sign-stop" title="Stop sign">🛑</div>
+
+          <div id="confetti" class="confetti" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="traffic">
+          <div class="traffic-title">Traffic Light</div>
+          <div class="traffic-light">
+            <div id="light-red" class="bulb red off"></div>
+            <div id="light-yellow" class="bulb yellow off"></div>
+            <div id="light-green" class="bulb green off"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl-row">
+            <button id="btn-left" class="pill">◀️</button>
+            <button id="btn-right" class="pill">▶️</button>
+          </div>
+          <div class="ctrl-row">
+            <button id="btn-jump" class="pill big">⬆️ Jump</button>
+            <button id="btn-slide" class="pill big">⬇️ Slide</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-red" class="action">Set Red</button>
+          <button id="btn-green" class="action">Set Green</button>
+          <button id="btn-cross" class="action primary">Cross Safely</button>
+        </div>
+
+        <div class="voice">
+          <div id="voiceText" class="voiceText">Welcome! Practice crossing safely.</div>
+        </div>
+
+        <div class="badges-area">
+          <button id="showBadges" class="action">My Badges</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="note">Prototype UI — colorful preview and interaction demo.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
